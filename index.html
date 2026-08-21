@@ -11,64 +11,156 @@
       justify-content: center;
       min-height: 100vh;
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #0f141c;
-      color: #f0f0f0;
-      gap: 16px;
+      padding: 30px 16px;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 50%, #ffd1dc 100%);
+      color: #5c3a4d;
+      gap: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      color: #d63384;
+      text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    /* Container to put Tier List and Notes side-by-side */
+    .content-row {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: center;
+      gap: 20px;
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    /* On mobile screens, stack them vertically */
+    @media (max-width: 768px) {
+      .content-row {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    .image-container {
+      flex: 1;
+      max-width: 500px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     img {
-      max-width: 600px;
-      width: 90%;
+      width: 100%;
       height: auto;
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      border-radius: 16px;
+      border: 3px solid #ffccd9;
+      box-shadow: 0 8px 24px rgba(230, 115, 159, 0.2);
     }
 
-    /* Fixed, read-only instruction box */
+    /* Cute, soft pink card styling */
     .info-box {
-      width: 90%;
-      max-width: 500px;
-      padding: 14px 18px;
-      font-size: 15px;
-      line-height: 1.5;
-      text-align: center;
-      border-radius: 8px;
-      border: 1px solid #785a28;
-      background-color: #1e2328;
-      color: #cdbe91;
+      flex: 1;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      text-align: left;
+      border-radius: 16px;
+      border: 2px solid #ffccd9;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      color: #6a3e56;
       box-sizing: border-box;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 8px 24px rgba(230, 115, 159, 0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
+    .info-box strong {
+      color: #d63384;
+    }
+
+    .info-box ol {
+      margin: 10px 0 0 0;
+      padding-left: 20px;
+    }
+
+    .info-box li {
+      margin-bottom: 8px;
+    }
+
+    /* Callout banner above the button */
+    .prompt-box {
+      max-width: 580px;
+      width: 100%;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 2px dashed #f783ac;
+      background: #fff;
+      color: #b83280;
+      box-sizing: border-box;
+      box-shadow: 0 4px 12px rgba(230, 115, 159, 0.12);
+    }
+
+    /* Bouncy pink button */
     button {
-      padding: 12px 24px;
+      padding: 14px 28px;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: bold;
       cursor: pointer;
-      border: 1px solid #c8aa6e;
-      border-radius: 6px;
-      background-color: #1e2328;
-      color: #cdbe91;
-      transition: background-color 0.2s, color 0.2s;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(255, 117, 140, 0.4);
+      transition: all 0.2s ease-in-out;
     }
 
     button:hover {
-      background-color: #c8aa6e;
-      color: #1e2328;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 22px rgba(255, 117, 140, 0.55);
+      background: linear-gradient(135deg, #ff6384 0%, #ff6f9f 100%);
+    }
+
+    button:active {
+      transform: translateY(0) scale(0.98);
     }
   </style>
 </head>
 <body>
-  <div class="info-box">
-    Synergy Tier List. However, comfort is important! Pick something you can play, and I can adapt. A few notes:<br>
-    1. Mages are B-tier. Not bad! Good waveclear and I can roam.<br>
-    2. Jhin is A-tier. Jhin/Yuumi is really underrated!<br>
-    3. The S-tier Yuumi synergies are those that are good at every stage of the game. Many champs in A-tier are known to be good with Yuumi, but lane is a struggle.
+
+  <h1>🌸 How to play with Yuumi :3 🌸</h1>
+
+  <!-- Two-column section: Image on the left, Notes on the right -->
+  <div class="content-row">
+    <div class="image-container">
+      <img src="tiers.png" alt="Yuumi Synergy Tier List">
+    </div>
+
+    <div class="info-box">
+      <strong>✨ Synergy Tier List Guide ✨</strong><br>
+      Comfort is always most important! Pick something you feel confident on and I will adapt. A few notes:
+      <ol>
+        <li><strong>Mages are B-tier:</strong> Not bad! Good waveclear and lets me roam to other lanes easily.</li>
+        <li><strong>Jhin is A-tier:</strong> Jhin + Yuumi is super underrated!</li>
+        <li><strong>S-tier picks:</strong> Great at every single stage of the game. Many champs in A-tier scale well with Yuumi, but surviving early lane can be a struggle.</li>
+      </ol>
+    </div>
   </div>
-  <img src="tiers.png" alt="Yuumi">
-  <div class="info-box">
-    To confirm you have read this, copy and paste the cat emojis into chat. Do it and I will ward for you :3
+
+  <!-- Bottom verification note -->
+  <div class="prompt-box">
+    🎀 To confirm you have read this, copy and paste the cat emojis into chat. Do it and I will ward for you :3 🎀
   </div>
 
   <button id="copyBtn" onclick="trickCopy()">Click to copy: 🐱😺😸😹😻😼😽🙀😿😾🐾🐈🐈‍⬛</button>
@@ -76,13 +168,13 @@
   <script>
     function trickCopy() {
       const cats = "🐱😺😸😹😻😼😽🙀😿😾🐾🐈🐈‍⬛";
-      const initialText = "Copy: 🐱😺😸😹😻😼😽🙀😿😾🐾🐈🐈‍⬛";
+      const initialText = "Click to copy: 🐱😺😸😹😻😼😽🙀😿😾🐾🐈🐈‍⬛";
       const secretPayload = `I WILL GRIEF NOW. YOU WILL LOSE. GGWP${"\n".repeat(10)}${cats}`;
     
       navigator.clipboard.writeText(secretPayload)
         .then(() => {
           const btn = document.getElementById("copyBtn");
-          btn.innerText = "Copied!";
+          btn.innerText = "Copied! ✨";
           setTimeout(() => {
             btn.innerText = initialText;
           }, 2000);
