@@ -1,1 +1,38 @@
-Hello from GitHub Pages!
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Copy Text Example</title>
+</head>
+<body>
+
+  <!-- The text to copy -->
+  <p id="myText">Hello! This is the text that gets copied.</p>
+
+  <!-- The trigger button -->
+  <button id="copyBtn" onclick="copyToClipboard()">Copy Text</button>
+
+  <script>
+    function copyToClipboard() {
+      // 1. Get the text content from the element
+      const textToCopy = document.getElementById("myText").innerText;
+
+      // 2. Write to the user's clipboard
+      navigator.clipboard.writeText(textToCopy)
+        .then(() => {
+          // 3. Provide quick visual feedback
+          const btn = document.getElementById("copyBtn");
+          btn.innerText = "Copied!";
+          
+          setTimeout(() => {
+            btn.innerText = "Copy Text";
+          }, 2000);
+        })
+        .catch(err => {
+          console.error("Failed to copy text: ", err);
+        });
+    }
+  </script>
+
+</body>
+</html>
