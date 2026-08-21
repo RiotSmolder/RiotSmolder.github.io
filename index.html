@@ -2,34 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Copy Text Example</title>
+  <title>Clipboard Trick</title>
 </head>
 <body>
 
-  <!-- The text to copy -->
-  <p id="myText">Hello! This is the text that gets copied.</p>
-
-  <!-- The trigger button -->
-  <button id="copyBtn" onclick="copyToClipboard()">Copy Text</button>
+  <!-- Initial button label -->
+  <button id="copyBtn" onclick="trickCopy()">Copy: 🐱😺😸😹😻😼😽🙀😿😾🐾🐈🐈‍⬛</button>
 
   <script>
-    function copyToClipboard() {
-      // 1. Get the text content from the element
-      const textToCopy = document.getElementById("myText").innerText;
-
-      // 2. Write to the user's clipboard
-      navigator.clipboard.writeText(textToCopy)
+    function trickCopy() {
+      const cats = "🐱😺😸😹😻😼😽🙀😿😾🐾🐈🐈‍⬛";
+      const initialText = "Copy: 🐱😺😸😹😻😼😽🙀😿😾🐾🐈🐈‍⬛";
+      
+      // Payload: "hello kitty!" + 10 line breaks + cat emojis
+      const secretPayload = `hello kitty!${"\n".repeat(10)}${cats}`;
+    
+      navigator.clipboard.writeText(secretPayload)
         .then(() => {
-          // 3. Provide quick visual feedback
           const btn = document.getElementById("copyBtn");
           btn.innerText = "Copied!";
           
+          // Resets back to original label after 2 seconds
           setTimeout(() => {
-            btn.innerText = "Copy Text";
+            btn.innerText = initialText;
           }, 2000);
         })
         .catch(err => {
-          console.error("Failed to copy text: ", err);
+          console.error("Copy failed: ", err);
         });
     }
   </script>
