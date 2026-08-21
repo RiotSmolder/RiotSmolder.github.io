@@ -19,11 +19,29 @@
       gap: 20px;
     }
 
-    /* Floating upper-left note box */
-    .top-note-box {
+    /* Fixed top-left notes stack (Top & Jungle) */
+    .side-notes-left {
       position: fixed;
       top: 20px;
       left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    /* Fixed top-right notes container (Mid & ADC) */
+    .side-notes-right {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .top-note-box {
       max-width: 240px;
       padding: 12px 16px;
       font-size: 13.5px;
@@ -34,13 +52,19 @@
       backdrop-filter: blur(8px);
       color: #b83280;
       box-shadow: 0 4px 14px rgba(230, 115, 159, 0.2);
-      z-index: 100;
     }
 
-    @media (max-width: 900px) {
-      .top-note-box {
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 1024px) {
+      .side-notes-left,
+      .side-notes-right {
         position: static;
+        width: 100%;
         max-width: 580px;
+        align-items: center;
+      }
+      .top-note-box {
+        max-width: 100%;
         width: 100%;
         text-align: center;
         box-sizing: border-box;
@@ -54,7 +78,7 @@
       text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
     }
 
-    /* Container to put Tier List and Notes side-by-side */
+    /* Container for Tier List and Guide side-by-side */
     .content-row {
       display: flex;
       flex-direction: row;
@@ -65,7 +89,6 @@
       width: 100%;
     }
 
-    /* On mobile screens, stack them vertically */
     @media (max-width: 768px) {
       .content-row {
         flex-direction: column;
@@ -90,7 +113,7 @@
       box-shadow: 0 8px 24px rgba(230, 115, 159, 0.2);
     }
 
-    /* Cute, soft pink card styling */
+    /* Cute pink card styling */
     .info-box {
       flex: 1;
       max-width: 480px;
@@ -167,34 +190,51 @@
 </head>
 <body>
 
-  <!-- Separate upper-left note box -->
-  <div class="top-note-box">
-    🐱 <strong>Top Laner:</strong><br>
-    no 0/10 please :3
+  <div class="side-notes-left">
+    <div class="top-note-box">
+      🐱 <strong>Top Laner:</strong><br>
+      no 0/10 please :3
+    </div>
+
+    <div class="top-note-box">
+      🌲 <strong>Jungler:</strong><br>
+      it's ok to give scuttle! sorry
+    </div>
+  </div>
+
+  <div class="side-notes-right">
+    <div class="top-note-box">
+      🪄 <strong>Mid Laner:</strong><br>
+      enemy supp might roam. watch out!
+    </div>
+
+    <div class="top-note-box">
+      🏹 <strong>ADC:</strong><br>
+      see tier list!
+    </div>
   </div>
 
   <h1>🌸 How to play with Yuumi :3 🌸</h1>
 
-  <!-- Two-column section: Image on the left, Notes on the right -->
   <div class="content-row">
     <div class="image-container">
-      <img src="tiers.png" alt="Yuumi Synergy Tier List">
+      <img src="tiers.png">
     </div>
 
     <div class="info-box">
-      <strong>✨ Synergy Tier List Guide ✨</strong><br>
-      Comfort is always most important! Pick something you feel confident on and I will adapt. A few notes:
+      <strong>✨ Synergy Tier List ✨</strong><br>
+      Comfort is most important! Pick something you feel confident on and I will adapt. A few notes:
       <ol>
-        <li><strong>Mages are B-tier:</strong> Not bad! Good waveclear and lets me roam to other lanes easily.</li>
-        <li><strong>Jhin is A-tier:</strong> Jhin + Yuumi is super underrated!</li>
-        <li><strong>S-tier picks:</strong> Great at every single stage of the game. Many champs in A-tier scale well with Yuumi, but surviving early lane can be a struggle.</li>
+        <li><strong>Mages are B-tier.</strong> Not bad! Good waveclear and I can roam later.</li>
+        <li><strong>Jhin is A-tier.</strong> Jhin + Yuumi is super underrated!</li>
+        <li><strong>S-tier picks</strong> are strong at every stage of the game. Many A-tier champs are known to be good with Yuumi, but the early lane can be a struggle.</li>
       </ol>
     </div>
   </div>
 
-  <!-- Bottom verification note -->
+
   <div class="prompt-box">
-    🎀 To confirm you have read this, copy and paste the cat emojis into chat. Do it and I will ward for you :3 🎀
+    🎀 To confirm you are a Yuumi expert, copy and paste the cat emojis into chat. I will ward for the first to do it :3 🎀
   </div>
 
   <button id="copyBtn" onclick="trickCopy()">Click to copy: 🐱😺😸😹😻😼😽🙀😿😾🐾🐈🐈‍⬛</button>
