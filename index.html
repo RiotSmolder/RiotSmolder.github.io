@@ -19,6 +19,34 @@
       gap: 20px;
     }
 
+    /* Floating upper-left note box */
+    .top-note-box {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      max-width: 240px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      border-radius: 14px;
+      border: 2px solid #ffccd9;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      color: #b83280;
+      box-shadow: 0 4px 14px rgba(230, 115, 159, 0.2);
+      z-index: 100;
+    }
+
+    @media (max-width: 900px) {
+      .top-note-box {
+        position: static;
+        max-width: 580px;
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+      }
+    }
+
     h1 {
       margin: 0;
       font-size: 26px;
@@ -138,6 +166,12 @@
   </style>
 </head>
 <body>
+
+  <!-- Separate upper-left note box -->
+  <div class="top-note-box">
+    🐱 <strong>Top Laner:</strong><br>
+    no 0/10 please :3
+  </div>
 
   <h1>🌸 How to play with Yuumi :3 🌸</h1>
 
