@@ -2,12 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Yuumi Companion</title>
+  <title>Meet Yumini</title>
   <style>
     * {
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
       user-select: none;
       box-sizing: border-box;
     }
@@ -26,7 +23,7 @@
     }
 
     .dashboard-card {
-      max-width: 640px;
+      max-width: 900px;
       width: 100%;
       background: #111827;
       border: 1px solid #1f2937;
@@ -49,19 +46,20 @@
       align-items: center;
       gap: 12px;
     }
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
 
-    .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 15px;
-    }
+.brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
     .brand-title {
       font-size: 15px;
@@ -114,9 +112,6 @@
       gap: 4px;
     }
 
-    .override-header.section-gap {
-      margin-top: 8px;
-    }
 
     .override-title {
       font-size: 14px;
@@ -136,11 +131,6 @@
       gap: 12px;
     }
 
-    @media (max-width: 580px) {
-      .button-grid {
-        grid-template-columns: 1fr;
-      }
-    }
 
     .cmd-button {
       background: #1e293b;
@@ -190,15 +180,43 @@
       color: #a7f3d0 !important;
     }
 
-    .cmd-card {
-      background: #0d1322;
-      border: 1px solid #1e293b;
-      border-radius: 8px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+.player-command-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.player-command {
+  background: #0d1322;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.player-command-label {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #60a5fa;
+}
+
+.player-command-desc {
+  font-size: 12px;
+  color: #64748b;
+}
+
+@media (max-width: 580px) {
+  .button-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .player-command-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
   </style>
 </head>
 <body oncontextmenu="return false;">
@@ -206,9 +224,11 @@
   <div class="dashboard-card">
     <div class="header-bar">
       <div class="brand-group">
-        <div class="brand-icon">Y</div>
+        <div class="brand-icon">
+  <img src="YuumiSquare.webp" alt="Yuumi">
+</div>
         <div>
-          <span class="brand-title">Yuumi Companion</span>
+          <span class="brand-title">Meet Yumini</span>
           <span class="brand-version">v1.2-prod</span>
         </div>
       </div>
@@ -216,15 +236,16 @@
 
     <div class="dashboard-body">
       <div class="info-section">
-        <div class="info-title">System Overview</div>
+        <div class="info-title">Overview</div>
         <div class="info-content">
-          Hello summoners! We have created the most advanced Yuumi bot as of 2026. How am I in your elo, unlike the other Yuumi bots stuck in iron? Well my mechanics are perfect - I'm really good at aiming Q and timing E. I just need your help with some decision-making!
+          Hello summoners! Behrem and Richard here. We've created the most advanced Yuumi bot to date, Yumini, using new cursor control and predictive techniques. How did Yumini make it out of low elo? She uses teammate input for basic decision-making. As long as you provide her with simple macro, she will support you perfectly! 🤩 <br><br>
+	There are only two things you need to help with: set her first item, and control who she attaches to.
         </div>
       </div>
 
       <div class="override-header">
-        <div class="override-title">1st Item Selection</div>
-        <div class="override-desc">Default 1st item is Rabadon's Deathcap. Select a command below and paste it in the chat to override my 1st item:</div>
+        <div class="override-title">First Item Selection</div>
+        <div class="override-desc">Copy a command below and paste it in the chat:</div>
       </div>
 
       <div class="button-grid">
@@ -248,32 +269,33 @@
           <span class="cmd-syntax">Click to copy: !helia_0x5C583921_v1</span>
         </button>
       </div>
-	<br><br><br><br><br><br>
-      <div class="override-header section-gap">
-        <div class="override-title">In-game Commands</div>
+
+      <div class="override-header">
+        <div class="override-title">Attach to Player</div>
+        <div class="override-desc">This one takes place in-game. Use a role command to determine who Yumini attaches to!</div>
       </div>
+<div class="player-command-grid">
+  <div class="player-command">
+    <span class="player-command-label">!top</span>
+    <span class="player-command-desc">Attach to Top</span>
+  </div>
 
-      <div class="button-grid">
-        <div class="cmd-card">
-          <span class="cmd-label">Attach to player</span>
-          <span class="cmd-syntax">Use one: !top, !jungle, !mid, !adc</span>
-        </div>
+  <div class="player-command">
+    <span class="player-command-label">!jg</span>
+    <span class="player-command-desc">Attach to Jungle</span>
+  </div>
 
-        <div class="cmd-card">
-          <span class="cmd-label">Use sweeper</span>
-          <span class="cmd-syntax">!sweep</span>
-        </div>
+  <div class="player-command">
+    <span class="player-command-label">!mid</span>
+    <span class="player-command-desc">Attach to Mid</span>
+  </div>
 
-        <div class="cmd-card">
-          <span class="cmd-label">Ult usage</span>
-          <span class="cmd-syntax">Use one: !defense, !offense</span>
-        </div>
+  <div class="player-command">
+    <span class="player-command-label">!adc</span>
+    <span class="player-command-desc">Attach to ADC</span>
+  </div>
+</div>
 
-        <div class="cmd-card">
-          <span class="cmd-label">Override default skill order</span>
-          <span class="cmd-syntax">Use one: !maxq, !maxw, !maxe</span>
-        </div>
-      </div>
     </div>
   </div>
 
